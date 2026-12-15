@@ -13,3 +13,7 @@ SRC_URI = "git://github.com/mgerstner/ima-inspect.git;branch=master;protocol=htt
 SRCREV = "2e248ce53728f5b2bfc34a934a19636b84f8eb88"
 
 inherit autotools pkgconfig
+
+# tclap 1.6.0 headers use C++20 features (concepts). Makefile.am sets -std=c++11 in
+# AM_CXXFLAGS; CXXFLAGS comes after it on the compile line, so this one wins.
+CXXFLAGS += "-std=gnu++20"
