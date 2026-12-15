@@ -47,4 +47,4 @@ do_deploy() {
         fi
     fi
 }
-addtask deploy after do_install before do_package
+addtask deploy after do_install before do_build

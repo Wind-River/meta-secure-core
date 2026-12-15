@@ -200,7 +200,7 @@ fakeroot do_chownboot() {
     }
 }
 
-addtask chownboot after do_deploy before do_package
+addtask chownboot after do_sign before do_package
 
 # Append the do_deploy() in oe-core.
 do_deploy:append:class-target() {
