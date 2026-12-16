@@ -51,6 +51,10 @@ other layers needed. e.g.:
     /path/to/yocto/meta \
     /path/to/yocto/meta-poky \
     /path/to/yocto/meta-yocto-bsp \
+    /path/to/yocto/meta-openembedded/meta-oe \
+    /path/to/yocto/meta-openembedded/meta-python \
+    /path/to/yocto/meta-openembedded/meta-networking \
+    /path/to/yocto/meta-openembedded/meta-perl \
     /path/to/yocto/meta-secure-core/meta-secure-core-common \
     /path/to/yocto/meta-secure-core/meta-signing-key \
     /path/to/yocto/meta-secure-core/meta-tpm2 \
@@ -61,6 +65,10 @@ other layers needed. e.g.:
 
 or run bitbake-layers to add the meta-secure-core and its sub-layers:
 
+    $ bitbake-layers add-layer /path/to/yocto/meta-openembedded/meta-oe
+    $ bitbake-layers add-layer /path/to/yocto/meta-openembedded/meta-python
+    $ bitbake-layers add-layer /path/to/yocto/meta-openembedded/meta-networking
+    $ bitbake-layers add-layer /path/to/yocto/meta-openembedded/meta-perl
     $ bitbake-layers add-layer /path/to/yocto/meta-secure-core/meta-secure-core-common
     $ bitbake-layers add-layer /path/to/yocto/meta-secure-core/meta-signing-key
     $ bitbake-layers add-layer /path/to/yocto/meta-secure-core/meta-tpm2
@@ -82,6 +90,11 @@ MACHINE_FEATURES_NATIVE:append = " efi"
 MACHINE_FEATURES:append = " efi"
 PACKAGE_CLASSES = "package_rpm"
 INHERIT += "sign_rpm_ext ima-evm-rootfs"
+# The default signing settings of meta-secure-core (key folders, key names and
+# passphrases, UEFI and GRUB options) are in a configuration fragment. It is
+# always required, because the key store reads these settings. Set your own
+# values in local.conf to override them.
+OE_FRAGMENTS += "meta-signing-key/signing-defaults"
 SECURE_CORE_IMAGE_EXTRA_INSTALL ?= "\
     packagegroup-efi-secure-boot \
     packagegroup-tpm2 \

@@ -495,15 +495,29 @@ def check_gpg_key(basekeyname, keydirfunc, d):
               bb.utils.which(os.getenv('PATH'), 'gpg')
     gpg_keyid = d.getVar(basekeyname + '_GPG_NAME')
 
-    # Check for keyid
+    gpg_key = keydirfunc(d) + basekeyname + '-GPG-PRIVKEY-' + gpg_keyid
+
+    # Check for the key by its fingerprint. A name lookup is a substring match,
+    # so a key name that also appears in another key's user ID (for example
+    # "SecureCore" in "SecureCore@foo.com") would match both keys and the
+    # wrong one could be imported. The sample keys no longer overlap, but user
+    # keys may.
+    gpg_fpr = None
+    cmd = '%s --batch --with-colons --show-keys %s' % (gpg_bin, gpg_key)
+    status, output = oe.utils.getstatusoutput(cmd)
+    if not status:
+        for line in output.splitlines():
+            if line.startswith('fpr:'):
+                gpg_fpr = line.split(':')[9]
+                break
+
     cmd = "%s --homedir %s --list-keys %s" % \
-            (gpg_bin, gpg_path, gpg_keyid)
+            (gpg_bin, gpg_path, gpg_fpr or gpg_keyid)
     status, output = oe.utils.getstatusoutput(cmd)
     if not status:
         return
 
     # Import gpg key if not found
-    gpg_key = keydirfunc(d) + basekeyname + '-GPG-PRIVKEY-' + gpg_keyid
     cmd = '%s --batch --homedir %s --passphrase %s --import %s' % \
             (gpg_bin, gpg_path, d.getVar(basekeyname + '_GPG_PASSPHRASE'), gpg_key)
     status, output = oe.utils.getstatusoutput(cmd)

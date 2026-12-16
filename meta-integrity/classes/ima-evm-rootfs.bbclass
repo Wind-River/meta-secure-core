@@ -61,7 +61,7 @@ ima_evm_sign_rootfs () {
 # append (not prepend!) to IMAGE_PREPROCESS_COMMAND, and do it with
 # :append instead of += because :append gets evaluated later.
 
-IMAGE_PREPROCESS_COMMAND:append = " ima_evm_sign_rootfs;"
+IMAGE_PREPROCESS_COMMAND:append = " ima_evm_sign_rootfs"
 
 # evmctl must have been installed first.
 do_rootfs[depends] += "ima-evm-utils-native:do_populate_sysroot"
