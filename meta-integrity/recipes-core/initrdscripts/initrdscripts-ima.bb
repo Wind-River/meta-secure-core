@@ -10,7 +10,7 @@ SRC_URI = "\
 
 S = "${UNPACKDIR}"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 do_install() {
     install -m 0500 "${S}/init.ima" "${D}"
