@@ -9,7 +9,7 @@ DEPENDS = "virtual/kernel"
 
 PROVIDES = "virtual/kernel-initramfs"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 B = "${WORKDIR}/${BPN}-${PV}"
 
@@ -18,7 +18,7 @@ INITRAMFS_NAME[vardepsexclude] = "DATETIME"
 INITRAMFS_EXT_NAME = "-${@oe.utils.read_file('${STAGING_KERNEL_BUILDDIR}/kernel-abiversion')}"
 
 BUNDLE = "${@'1' if d.getVar('INITRAMFS_IMAGE') and \
-                    d.getVar('INITRAMFS_IMAGE_BUNDLE') == '1' \
+                    d.getBool('INITRAMFS_IMAGE_BUNDLE') \
                  else '0'}"
 
 python() {

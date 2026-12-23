@@ -57,7 +57,7 @@ fakeroot python do_sign_bundled_kernel() {
     if d.expand('${UEFI_SB}') != '1':
         return
 
-    if (d.expand('${INITRAMFS_IMAGE}') == '') or (d.expand('${INITRAMFS_IMAGE_BUNDLE}') != '1'):
+    if (d.expand('${INITRAMFS_IMAGE}') == '') or (d.getBool('INITRAMFS_IMAGE_BUNDLE') != '1'):
         return
 
     import shutil
@@ -83,7 +83,7 @@ do_sign_bundled_kernel[prefuncs] += "check_deploy_keys"
 do_sign_bundled_kernel[prefuncs] += "${@'check_boot_public_key' if d.getVar('GRUB_SIGN_VERIFY') == '1' else ''}"
 
 python() {
-    if d.getVar('INITRAMFS_IMAGE') and bb.utils.to_boolean(d.getVar('INITRAMFS_IMAGE_BUNDLE')):
+    if d.getVar('INITRAMFS_IMAGE') and d.getBool('INITRAMFS_IMAGE_BUNDLE')):
         bb.build.addtask('do_sign_bundled_kernel', 'do_deploy', 'do_bundle_initramfs', d)
 }
 

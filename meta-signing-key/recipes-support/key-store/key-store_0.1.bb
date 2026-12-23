@@ -8,7 +8,7 @@ S = "${UNPACKDIR}"
 
 inherit user-key-store
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 KEY_DIR = "${sysconfdir}/keys"
 # For RPM verification

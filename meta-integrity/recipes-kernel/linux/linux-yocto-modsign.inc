@@ -1,6 +1,6 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/linux-yocto:"
 
-MODSIGN_ENABLED = "${@bb.utils.contains('DISTRO_FEATURES', 'modsign', '1', '0', d)}"
+MODSIGN_ENABLED = "${@bb.utils.contains('DISTRO_FEATURES', 'modsign', 'True', 'False', d)}"
 
 DEPENDS += "${@'key-store openssl-native' \
                if d.getVar('MODSIGN_ENABLED') == '1' \
@@ -11,7 +11,7 @@ SRC_URI += "\
        if d.getVar('MODSIGN_ENABLED') == '1' else ''} \
 "
 
-INHIBIT_PACKAGE_STRIP = "${@'1' if d.getVar('MODSIGN_ENABLED') == '1' else '0'}"
+INHIBIT_PACKAGE_STRIP = "${MODSIGN_ENABLED}"
 
 inherit user-key-store
 
