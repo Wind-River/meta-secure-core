@@ -10,10 +10,10 @@ SRC_URI = "file://gen_sbkeys.sh"
 
 S = "${UNPACKDIR}"
 
-do_patch[noexec] = "1"
-do_compile[noexec] = "1"
-do_configure[noexec] = "1"
-do_install[nostamp] = "1"
+do_patch[noexec] = True
+do_compile[noexec] = True
+do_configure[noexec] = True
+do_install[nostamp] = True
 
 python do_install() {
     keys_dir = d.getVar('SBSIGN_KEYS_DIR')

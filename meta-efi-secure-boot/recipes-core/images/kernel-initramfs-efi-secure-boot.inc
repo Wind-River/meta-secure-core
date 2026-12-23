@@ -2,7 +2,7 @@ DEPENDS += "openssl-native"
 inherit user-key-store deploy
 
 # Always fetch the latest initramfs image
-do_install[nostamp] = "1"
+do_install[nostamp] = True
 
 fakeroot python do_sign() {
     if d.getVar('BUNDLE') == '0':
