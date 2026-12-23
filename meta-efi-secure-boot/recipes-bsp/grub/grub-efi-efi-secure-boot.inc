@@ -176,7 +176,8 @@ fakeroot python do_sign:class-target() {
     grub_image = d.getVar('GRUB_IMAGE')
     dir = image_dir + efi_boot_path + '/'
 
-    sb_sign(dir + grub_image, dir + grub_image, d)
+    # Sign the unsigned image from B into D, so re-runs don't stack signatures.
+    sb_sign(d.getVar('B') + '/' + grub_image, dir + grub_image, d)
     uks_bl_sign(dir + 'grub.cfg', d)
     uks_bl_sign(dir + 'boot-menu.inc', d)
 
